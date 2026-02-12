@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Sen:wght@400;700;800&display=swap"
+    rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+    <title>Movie Genres</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-container">
+            <div class="logo-container">
+                <a href="index.html" style="text-decoration: none;">
+                    <h1 class="logo">movieverse</h1>
+                </a>
+            </div>
+            <header>
+                <div class="bx bx-menu" id="menu-icon"></div>
+                <ul class="Top-bar" id="ul-no-b">
+                    <li><a href="index.html"  style="text-decoration: none;" class="Top-bar-item"> Home</a></li>
+                    <li><a href="coming.html" style="text-decoration: none;" class="Top-bar-item" > Coming</a></li>
+                    <li><a href="genre.html" class="home-active" style="text-decoration: none;" id="Top-bar-item"> genres</a></li>
+                </ul> 
+            </header>
+            <div class="profile-container">
+                <a href="logging.html">
+                    <img class="profile-picture" src="img/profil.jpeg">
+                    </a>
+                <div class="profile-text-container">
+                    <span class="profile-text">Profile</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+                <div class="toggle">
+                    <i class="fas fa-moon toggle-icon"></i>
+                    <i class="fas fa-sun toggle-icon"></i>
+                    <div class="toggle-ball"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+       body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+}
+
+
+        header {
+            padding: 20px;
+            text-align: center;
+}
+        h1 {
+            color: red;
+            margin: 0;
+}
+.navbar {
+    width: 100%;
+    height: 50px;
+    background-color: black;
+    position: sticky;
+    top: 0;
+  }
+  
+  .navbar-container {
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    height: 100%;
+    color: white;
+    font-family: "Sen", sans-serif;
+  }
+  
+  .logo-container {
+    flex: 1;
+  }
+  
+  .logo {
+    font-size: 30px;
+    color: red;
+  }
+  .profile-container {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  
+  .profile-text-container {
+    margin: 0 20px;
+  }
+  
+  .profile-picture {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .toggle {
+    width: 40px;
+    height: 20px;
+    background-color: white;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: relative;
+  }
+  
+  .toggle-icon {
+    color: goldenrod;
+  }
+  
+  .toggle-ball {
+    width: 18px;
+    height: 18px;
+    background-color: black;
+    position: absolute;
+    right: 1px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 1s ease all;
+  }
+  .movie-list {
+    display: flex;
+    align-items: center;
+    height: 300px;
+    transform: translateX(0);
+    transition: all 1s ease-in-out;
+  }
+  
+  .movie-list-item {
+    margin-right: 30px;
+    position: relative;
+  }
+  
+  .movie-list-item:hover .movie-list-item-img {
+    transform: scale(1.2);
+    margin: 0 30px;
+    opacity: 0.5;
+  }
+  
+  .movie-list-item:hover .movie-list-item-title,
+  .movie-list-item:hover .movie-list-item-desc,
+  .movie-list-item:hover .movie-list-item-button {
+    opacity: 1;
+  }
+  
+  .movie-list-item-img {
+    transition: all 1s ease-in-out;
+    width: 270px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+  
+  .movie-list-item-title {
+    padding: 0 10px;
+    font-size: 32px;
+    font-weight: bold;
+    position: absolute;
+    top: 10%;
+    left: 50px;
+    opacity: 0;
+    transition: 1s all ease-in-out;
+  }
+  
+  .movie-list-item-desc {
+    padding: 10px;
+    font-size: 14px;
+    position: absolute;
+    top: 30%;
+    left: 50px;
+    width: 230px;
+    opacity: 0;
+    transition: 0.5s all ease-in-out;
+  }
+  
+  .movie-list-item-button {
+    padding: 10px;
+    background-color: #4dbf00;
+    color: white;
+    border-radius: 10px;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    bottom: 20px;
+    left: 50px;
+    opacity: 0;
+    transition: 1s all ease-in-out;
+  }
+  .Top-bar{
+  display: flex;
+  column-gap: 5rem;
+}
+.Top-bar li{
+  position: relative;
+}
+.Top-bar a{
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+}
+.Top-bar a::after{
+  content: '';
+  width: 0;
+  height: 2px;
+  background: #ff2c1f;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  transition: 0.4s all linear;
+}
+.Top-bar a:hover::after,
+.Top-bar .home-active::after{
+  width: 100%;
+}
+#ul-no-b{
+  list-style-type: none;
+}
+.container.active {
+    background-color: white;
+  }
+  
+  .movie-list-title.active {
+    color: black;
+  }
+  
+  .navbar-container.active {
+    background-color: white;
+  
+    color: black;
+  }
+  
+  .sidebar.active{
+      background-color: white;
+  }
+  
+  .left-menu-icon.active{
+      color: black;
+  }
+  
+  .toggle.active{
+      background-color: black;
+  }
+  
+  .toggle-ball.active{
+      background-color: white;
+      transform: translateX(-20px);
+  }
+  .Top-bar-item.active{
+    color: black;
+  }
+  #Top-bar-item.active{
+    color: black;
+  }
+  .genre.active{
+    background-color: white;
+  }
+  .para.active{
+    color: black;
+  }
+  footer.active{
+    background-color: white;
+    color: black;
+  }
+  body.active{
+    background-color: white;
+  }
+nav ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: red;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav ul li a:hover {
+    text-decoration: underline;
+}
+
+main {
+    padding: 20px;
+}
+
+.genre {
+    background-color: #333;
+    margin: 20px 0;
+    padding: 15px;
+    border-radius: 8px;}
+
+h2 {
+    color: red;
+}
+
+footer {
+    background-color: black;
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    bottom: 0;
+    width: 98%;
+}
+    </style>
+    <main>
+        <section id="action" class="genre">
+            <h2>Action</h2>
+            <p class="para">Action movies are characterized by a lot of excitement, physical feats, and stunts.</p>
+        </section>
+
+        <section id="comedy" class="genre">
+            <h2>Comedy</h2>
+            <p class="para">Comedy films are designed to elicit laughter from the audience.</p>
+        </section>
+
+        <section id="drama" class="genre">
+            <h2>Drama</h2>
+            <p class="para">Drama films focus on character development and an emotional narrative.</p>
+        </section>
+
+        <section id="horror" class="genre">
+            <h2>Horror</h2>
+            <p class="para">Horror films aim to frighten and invoke our hidden worst fears.</p>
+        </section>
+
+        <section id="sci-fi" class="genre">
+            <h2>Sci-Fi</h2>
+            <p class="para">Science fiction films explore futuristic concepts and advanced technology.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2023 Movieverse. All rights reserved.</p>
+    </footer>
+    <script src="movie.js"></script>
+</body>
+</html>

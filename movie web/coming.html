@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+    href="https://fonts.googleapis.com/css2?family=Roboto:wght@100;300;400;500;700;900&family=Sen:wght@400;700;800&display=swap"
+    rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.2/css/all.min.css">
+    <title>Document</title>
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-container">
+            <div class="logo-container">
+                <a href="index.html" style="text-decoration: none;">
+                <h1 class="logo">movieverse</h1>
+                </a>
+            </div>
+            <header>
+                <div class="bx bx-menu" id="menu-icon"></div>
+                <ul class="Top-bar" id="ul-no-b">
+                    <li><a href="index.html"  style="text-decoration: none;" class="Top-bar-item"> Home</a></li>
+                    <li><a href="coming.html" class="home-active" style="text-decoration: none;" id="Top-bar-item" > Coming</a></li>
+                    <li><a href="genre.html" style="text-decoration: none;" class="Top-bar-item"> genres</a></li>
+                </ul> 
+            </header>
+            <div class="profile-container">
+                <a href="logging.html">
+                    <img class="profile-picture" src="img/profil.jpeg">
+                </a>
+                <div class="profile-text-container">
+                    <span class="profile-text">Profile</span>
+                    <i class="fas fa-caret-down"></i>
+                </div>
+                <div class="toggle">
+                    <i class="fas fa-moon toggle-icon"></i>
+                    <i class="fas fa-sun toggle-icon"></i>
+                    <div class="toggle-ball"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <style>
+        body {
+            background-color: black;
+            color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+}
+
+
+        header {
+            padding: 20px;
+            text-align: center;
+}
+        h1 {
+            color: red;
+            margin: 0;
+}
+.navbar {
+    width: 100%;
+    height: 50px;
+    background-color: black;
+    position: sticky;
+    top: 0;
+  }
+  
+  .navbar-container {
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    height: 100%;
+    color: white;
+    font-family: "Sen", sans-serif;
+  }
+  
+  .logo-container {
+    flex: 1;
+  }
+  
+  .logo {
+    font-size: 30px;
+    color: red;
+  }
+  .profile-container {
+    flex: 2;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+  }
+  
+  .profile-text-container {
+    margin: 0 20px;
+  }
+  
+  .profile-picture {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .toggle {
+    width: 40px;
+    height: 20px;
+    background-color: white;
+    border-radius: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    position: relative;
+  }
+  
+  .toggle-icon {
+    color: goldenrod;
+  }
+  
+  .toggle-ball {
+    width: 18px;
+    height: 18px;
+    background-color: black;
+    position: absolute;
+    right: 1px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: 1s ease all;
+  }
+  .movie-list {
+    display: flex;
+    align-items: center;
+    height: 300px;
+    transform: translateX(0);
+    transition: all 1s ease-in-out;
+  }
+  
+  .movie-list-item {
+    margin-right: 30px;
+    position: relative;
+  }
+  
+  .movie-list-item:hover .movie-list-item-img {
+    transform: scale(1.2);
+    margin: 0 30px;
+    opacity: 0.5;
+  }
+  
+  .movie-list-item:hover .movie-list-item-title,
+  .movie-list-item:hover .movie-list-item-desc,
+  .movie-list-item:hover .movie-list-item-button {
+    opacity: 1;
+  }
+  
+  .movie-list-item-img {
+    transition: all 1s ease-in-out;
+    width: 270px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 20px;
+  }
+  
+  .movie-list-item-title {
+    padding: 0 10px;
+    font-size: 32px;
+    font-weight: bold;
+    position: absolute;
+    top: 10%;
+    left: 50px;
+    opacity: 0;
+    transition: 1s all ease-in-out;
+  }
+  
+  .movie-list-item-desc {
+    padding: 10px;
+    font-size: 14px;
+    position: absolute;
+    top: 30%;
+    left: 50px;
+    width: 230px;
+    opacity: 0;
+    transition: 0.5s all ease-in-out;
+  }
+  
+  .movie-list-item-button {
+    padding: 10px;
+    background-color: #4dbf00;
+    color: white;
+    border-radius: 10px;
+    outline: none;
+    border: none;
+    cursor: pointer;
+    position: absolute;
+    bottom: 20px;
+    left: 50px;
+    opacity: 0;
+    transition: 1s all ease-in-out;
+  }
+  .Top-bar{
+  display: flex;
+  column-gap: 5rem;
+}
+.Top-bar li{
+  position: relative;
+}
+.Top-bar a{
+  font-size: 1rem;
+  font-weight: 500;
+  color: #fff;
+}
+.Top-bar a::after{
+  content: '';
+  width: 0;
+  height: 2px;
+  background: #ff2c1f;
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  transition: 0.4s all linear;
+}
+.Top-bar a:hover::after,
+.Top-bar .home-active::after{
+  width: 100%;
+}
+#ul-no-b{
+  list-style-type: none;
+}
+.container.active {
+    background-color: white;
+  }
+  
+  .movie-list-title.active {
+    color: black;
+  }
+  
+  .navbar-container.active {
+    background-color: white;
+  
+    color: black;
+  }
+  
+  .sidebar.active{
+      background-color: white;
+  }
+  
+  .left-menu-icon.active{
+      color: black;
+  }
+  
+  .toggle.active{
+      background-color: black;
+  }
+  
+  .toggle-ball.active{
+      background-color: white;
+      transform: translateX(-20px);
+  }
+  .movie-list-container.active{
+    background-color: white;
+  }
+  .movie-list-wrapper.active{
+    background-color: white;
+  }
+  .movie-list-item.active{
+    background-color: white;
+  }
+  .Top-bar-item.active{
+    color: black;
+  }
+  #Top-bar-item.active{
+    color: black;
+  }
+    </style>
+    <div class="movie-list-container">
+        <div class="movie-list-wrapper">
+            <div class="movie-list">
+                <div class="movie-list-item">
+                    <img class="movie-list-item-img" src="img/20.jpeg" alt="">
+                    <span class="movie-list-item-title">28 Years Later</span>
+                    <p class="movie-list-item-desc"> A sequel to the iconic horror film "28 Days Later," this film explores the aftermath of a viral outbreak and the struggles of survivors in a post-apocalyptic world. </p>
+                    <a href="#">
+                    <button class="movie-list-item-button">Watch</button>
+                    </a>
+                </div>
+                <div class="movie-list-item">
+                    <img class="movie-list-item-img" src="img/21.jpeg" alt="">
+                    <span class="movie-list-item-title">The Gorge</span>
+                    <p class="movie-list-item-desc"> A romantic thriller that follows a couple on a road trip that takes a dark turn when they encounter a mysterious figure in a remote gorge. </p>
+                    <a href="#">
+                        <button class="movie-list-item-button">Watch</button>
+                    </a>
+                </div>
+                <div class="movie-list-item">
+                    <img class="movie-list-item-img" src="img/22.jpeg" alt="">
+                    <span class="movie-list-item-title">Snow White</span>
+                    <p class="movie-list-item-desc">A live-action adaptation of the classic fairy tale, featuring Rachel Zegler as Snow White and Gal Gadot as the Evil Queen.</p>
+                    <a href="#">
+                        <button class="movie-list-item-button">Watch</button>
+                    </a>
+                </div>
+                <div class="movie-list-item">
+                    <img class="movie-list-item-img" src="img/23.webp" alt="">
+                    <span class="movie-list-item-title">Wicked: For Good</span>
+                    <p class="movie-list-item-desc">The highly anticipated continuation of the "Wicked" saga, exploring the backstory of the witches of Oz.</p>
+                    <a href="#">
+                        <button class="movie-list-item-button">Watch</button>
+                    </a>                        
+                </div>
+                <div class="movie-list-item">
+                    <img class="movie-list-item-img" src="img/24.webp" alt="">
+                    <span class="movie-list-item-title">CaptainAmerica: New World</span>
+                    <p class="movie-list-item-desc">The next installment in the Marvel Cinematic Universe, featuring Anthony Mackie as the new Captain America facing new threats.</p>
+                    <a href="#">
+                        <button class="movie-list-item-button">Watch</button>
+                    </a>
+                </div>
+                <div class="movie-list-item">
+                    <img class="movie-list-item-img" src="img/25.webp" alt="">
+                    <span class="movie-list-item-title">The Dead Thing</span>
+                    <p class="movie-list-item-desc">A horror film that delves into the supernatural, where a group of friends discovers a cursed artifact that unleashes dark forces.</p>
+                    <a href="#">
+                        <button class="movie-list-item-button">Watch</button>
+                    </a>
+                </div>
+            </div>
+            <div class="movie-list-container">
+                <h1 class="movie-list-title"></h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/26.webp" alt="">
+                            <span class="movie-list-item-title">Karate Kid: Legends</span>
+                            <p class="movie-list-item-desc">A reboot of the beloved franchise, introducing a new generation of martial artists and their journey to mastery.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/28.webp" alt="">
+                            <span class="movie-list-item-title">Superman</span>
+                            <p class="movie-list-item-desc">A fresh take on the iconic superhero, exploring Clark Kent's origins and his battle against a formidable new villain.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/27.webp" alt="">
+                            <span class="movie-list-item-title">The Amateur</span>
+                            <p class="movie-list-item-desc">A drama about an aspiring filmmaker who navigates the challenges of the industry while trying to make his mark.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/29.webp" alt="">
+                            <span class="movie-list-item-title"> Into The Deep</span>
+                            <p class="movie-list-item-desc">A suspenseful thriller set in the ocean's depths, where a group of divers uncovers a hidden secret that puts their lives at risk.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/30.webp" alt="">
+                            <span class="movie-list-item-title"> The Rule of Jenny</span>
+                            <p class="movie-list-item-desc">A coming-of-age story about a young girl who learns valuable life lessons through her unique experiences.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/31.webp" alt="">
+                            <span class="movie-list-item-title">Paddington 3</span>
+                            <p class="movie-list-item-desc">The beloved bear returns for another adventure, filled with humor and heartwarming moments.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                    </div>
+                                <div class="movie-list-container">
+                <h1 class="movie-list-title"></h1>
+                <div class="movie-list-wrapper">
+                    <div class="movie-list">
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/32.webp" alt="">
+                            <span class="movie-list-item-title">Furiosa</span>
+                            <p class="movie-list-item-desc">A prequel to "Mad Max: Fury Road," focusing on the backstory of the fierce warrior Furiosa.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/33.webp" alt="">
+                            <span class="movie-list-item-title">Inside Out 3</span>
+                            <p class="movie-list-item-desc">The sequel to the animated hit, exploring the emotional growth of Riley as she navigates her teenage years.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/34.webp" alt="">
+                            <span class="movie-list-item-title">Ghostbusters: Afterlife 2</span>
+                            <p class="movie-list-item-desc">The continuation of the Ghostbusters legacy, featuring new characters and familiar faces as they face a new supernatural threat.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/35.webp" alt="">
+                            <span class="movie-list-item-title">Avatar 4</span>
+                            <p class="movie-list-item-desc">The next installment in James Cameron's epic saga, continuing the story of Pandora and its inhabitants.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/36.webp" alt="">
+                            <span class="movie-list-item-title">Zombieland 3</span>
+                            <p class="movie-list-item-desc">The comedic zombie apocalypse continues as the original cast faces new challenges and undead threats.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                        <div class="movie-list-item">
+                            <img class="movie-list-item-img" src="img/37.webp" alt="">
+                            <span class="movie-list-item-title">The Exorcist: Believer</span>
+                            <p class="movie-list-item-desc">A new installment in the horror franchise, exploring the consequences of demonic possession in a modern setting.</p>
+                            <a href="#">
+                                <button class="movie-list-item-button">Watch</button>
+                            </a>
+                        </div>
+                    </div>
+        <script src="movie.js"></script>
+</body>
+</html>
